@@ -147,6 +147,19 @@ public class Sistema {
             }
         }
         System.out.println("### Resumo da compra ###");
-        //Continua amanhã...
+        for (Map.Entry<Produto, Integer> entry : carrinho.getItens().entrySet()){
+            Produto p = entry.getKey();
+            int qtd = entry.getValue();
+            System.out.println(qtd + "x " + p.getNome() + " - R$ " + String.format("%.2f", p.getPreco() * qtd));
+        }
+        System.out.println("Forma de pagamento: " + pagamento.getForma());
+        System.out.println("Total a pagar R$ " + String.format("%.2f", pagamento.getValorFinal()));
+
+        caixa.registrarVenda(pagamento.getValorFinal(), carrinho.totalItens());
+    }
+    // Fechamento do dia
+    public void fechamentoDia(){
+        System.out.println("### Fechamento do dia ###");
+        caixa.fechamento();
     }
 }
